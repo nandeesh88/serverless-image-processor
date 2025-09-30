@@ -1,0 +1,10 @@
+✅ Test 2: Job Status Check - PASSED
+
+GET Request:
+https://wzgtbek0vh.execute-api.us-east-1.amazonaws.com/Prod/jobs/984c107a-4bad-4136-8226-b8f315838608?user_id=demo-user
+
+Response:
+{"job_id": "984c107a-4bad-4136-8226-b8f315838608", "user_id": "demo-user", "status": "pending", "filename": "test.jpg", "created_at": "2025-09-30T05:55:51.376423", "updated_at": "2025-09-30T05:55:51.376436", "details": {}}
+
+✅ DynamoDB integration working
+✅ GET endpoint functioning correctly

@@ -1,0 +1,38 @@
+{
+  "name": "serverless-image-processor",
+  "version": "1.0.0",
+  "description": "Serverless image processing pipeline with AWS",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm run build:frontend",
+    "build:frontend": "cd src/frontend && npm run build",
+    "test": "npm run test:frontend && npm run test:lambda",
+    "test:frontend": "cd src/frontend && npm test",
+    "test:lambda": "python -m pytest tests/",
+    "deploy": "sam build && sam deploy",
+    "deploy:guided": "sam build && sam deploy --guided",
+    "start": "cd src/frontend && npm start",
+    "local:api": "sam local start-api",
+    "local:invoke": "sam local invoke",
+    "logs": "sam logs -n ImageProcessorFunction --stack-name serverless-image-processor --tail",
+    "validate": "sam validate"
+  },
+  "keywords": [
+    "aws",
+    "serverless",
+    "image-processing",
+    "lambda",
+    "s3",
+    "dynamodb",
+    "api-gateway"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/serverless-image-processor.git"
+  },
+  "devDependencies": {
+    "aws-sdk": "^2.1471.0"
+  }
+}

@@ -1,0 +1,71 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Serverless Image Processing Pipeline
+Resources:
+  SourceBucket:
+    Type: AWS::S3::Bucket
+  ProcessedBucket:
+    Type: AWS::S3::Bucket
+  ProcessingJobsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: job_id
+          AttributeType: S
+        - AttributeName: user_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: job_id
+          KeyType: HASH
+        - AttributeName: user_id
+          KeyType: RANGE
+  ImageProcessorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/lambda/
+      Handler: image_processor.lambda_handler
+      Runtime: python3.12
+      Environment:
+        Variables:
+          PROCESSED_BUCKET: !Ref ProcessedBucket
+          DYNAMODB_TABLE: !Ref ProcessingJobsTable
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Ref SourceBucket
+        - S3WritePolicy:
+            BucketName: !Ref ProcessedBucket
+        - DynamoDBWritePolicy:
+            TableName: !Ref ProcessingJobsTable
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/lambda/
+      Handler: api_handler.lambda_handler
+      Runtime: python3.12
+      Environment:
+        Variables:
+          SOURCE_BUCKET: !Ref SourceBucket
+          PROCESSED_BUCKET: !Ref ProcessedBucket
+          DYNAMODB_TABLE: !Ref ProcessingJobsTable
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref SourceBucket
+        - S3ReadPolicy:
+            BucketName: !Ref ProcessedBucket
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ProcessingJobsTable
+      Events:
+        Upload:
+          Type: Api
+          Properties:
+            Path: /upload
+            Method: post
+        GetJobStatus:
+          Type: Api
+          Properties:
+            Path: /jobs/{job_id}
+            Method: get
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"

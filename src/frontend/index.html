@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serverless Image Processor</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        .main-content { padding: 40px; }
+        .upload-section {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 2px dashed #667eea;
+            text-align: center;
+        }
+        .upload-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .file-input { display: none; }
+        .progress-section { display: none; margin-top: 20px; }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .results-section { display: none; }
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖼️ Serverless Image Processor</h1>
+            <p>Upload and process your images</p>
+        </div>
+        <div class="main-content">
+            <div class="upload-section">
+                <div>📁</div>
+                <p>Choose an image to process</p>
+                <input type="file" id="fileInput" class="file-input" accept="image/*">
+                <button id="uploadBtn" class="upload-btn">Choose Image</button>
+            </div>
+            <div class="progress-section" id="progressSection">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div id="progressText">Processing...</div>
+            </div>
+            <div class="results-section" id="resultsSection">
+                <h2>Results will appear here</h2>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration - Update with your API Gateway URL after deployment
+        const API_BASE_URL = 'https://your-api-gateway-url.execute-api.us-east-1.amazonaws.com/dev';
+        
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const progressSection = document.getElementById('progressSection');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        
+        uploadBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', handleFileSelect);
+        
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                uploadImage(file);
+            } else {
+                alert('Please select a valid image file.');
+            }
+        }
+        
+        async function uploadImage(file) {
+            try {
+                progressSection.style.display = 'block';
+                updateProgress(10, 'Starting upload...');
+                
+                // For now, just show a demo message
+                updateProgress(100, 'Demo: Image processing complete!');
+                
+                setTimeout(() => {
+                    alert('Image processing demo complete! Connect this to your deployed API.');
+                }, 2000);
+                
+            } catch (error) {
+                alert('Upload failed: ' + error.message);
+            }
+        }
+        
+        function updateProgress(percentage, text) {
+            progressFill.style.width = percentage + '%';
+            progressText.textContent = text;
+        }
+        
+        console.log('Frontend loaded. Update API_BASE_URL with your deployed endpoint.');
+    </script>
+</body>
+</html>
