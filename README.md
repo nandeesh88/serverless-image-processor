@@ -29,6 +29,20 @@ A cloud-based image processing system built with AWS serverless technologies for
 - EXIF orientation handling
 - Format conversion support (JPEG, PNG, WebP)
 
+## Deployment Screenshots
+
+### CloudFormation Stack
+![CloudFormation Stack](docs/screenshots/cloudformation-stack.png)
+
+### Lambda Functions
+![Lambda Functions](docs/screenshots/lambda-functions.png)
+
+### S3 Buckets
+![S3 Buckets](docs/screenshots/s3-buckets.png)
+
+### DynamoDB Table
+![DynamoDB Table](docs/screenshots/dynamodb-table.png)
+
 ## Technical Implementation
 
 ### Image Processing
