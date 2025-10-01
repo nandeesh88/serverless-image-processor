@@ -32,16 +32,16 @@ A cloud-based image processing system built with AWS serverless technologies for
 ## Deployment Screenshots
 
 ### CloudFormation Stack
-![CloudFormation Stack](docs/screenshots/screenshots/cloudformation-stack.png)
+[View CloudFormation Stack Screenshot](docs/screenshots/screenshots/cloudformation-stack.png)
 
 ### Lambda Functions
-![Lambda Functions](docs/screenshots/screenshots/lambda-functions.png)
+[View Lambda Functions Screenshot](docs/screenshots/screenshots/lambda-functions.png)
 
 ### S3 Buckets
-![S3 Buckets](docs/screenshots/screenshots/s3-buckets.png)
+[View S3 Buckets Screenshot](docs/screenshots/screenshots/s3-buckets.png)
 
 ### DynamoDB Table
-![DynamoDB Table](docs/screenshots/screenshots/dynamodb-table.png)
+[View DynamoDB Table Screenshot](docs/screenshots/screenshots/dynamodb-table.png)
 
 ## Technical Implementation
 
